@@ -19,6 +19,7 @@ function RevenueChart() {
 
   return (
     <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-bl-2xl border border-slate-200/50 dark:border-slate-700/50 p-6">
+      {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-xl font-bold text-slate-800 dark:text-white">Revenue Chart</h3>
@@ -38,7 +39,8 @@ function RevenueChart() {
         </div>
       </div>
 
-      <div className="h-80">
+      {/* Chart Container */}
+      <div className="w-full h-80 min-h-[300px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 20, right: 30, left: 0, bottom: 5 }}>
             <defs>
@@ -71,10 +73,7 @@ function RevenueChart() {
               formatter={(value) => [`$${value.toLocaleString()}`, '']}
             />
 
-            {/* Revenue (Blue - Higher) */}
             <Bar dataKey="revenue" fill="url(#colorRevenue)" barSize={18} radius={[6, 6, 0, 0]} />
-
-            {/* Expenses (Slate - Shorter) */}
             <Bar dataKey="expenses" fill="url(#colorExpenses)" barSize={18} radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
